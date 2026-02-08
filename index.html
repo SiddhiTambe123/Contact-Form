@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Contact Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Contact Manager</h2>
+
+    <div class="search-box">
+        <img src="search.png" class="icon search-icon" alt="Search">
+    
+        <input type="text" id="search" placeholder="Search by name or email">
+    
+        <img src="clear.png" class="icon clear-icon" alt="Clear" onclick="clearSearch()">
+    </div>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="number" id="phone" placeholder="Phone Number">
+        <button type="submit">Add Contact</button>
+    </form>
+
+    <ul id="contactList"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

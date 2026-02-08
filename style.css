@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        #c6e8ff 0%,
+        #afc4ff 100%
+    );
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;  
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 16px;
+    font-weight: 600;
+    color: #020832;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 40px;
+    border-radius: 50px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+    background: #f0f7ff;
+}
+
+.search-box input:focus {
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.search-icon {
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.clear-icon {
+    right: 12px;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    opacity: 0.6;
+    display: none;
+}
+
+.clear-icon:hover {
+    opacity: 1;
+}
+
+.search-box input:not(:placeholder-shown) ~ .clear-icon {
+    display: block;
+}
+
+input, button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    font-size: 14px;
+}
+
+input {
+    border-radius: 12px;
+    border: 1.5px solid #c7d2fe;      
+    outline: none;
+    background: #f0f7ff;             
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+input::placeholder {
+    color: #64748b;                   
+}
+
+input:focus {
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+input.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+input.success {
+    border-color: #10b981;
+    background: #ecfdf5;
+}
+
+button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+}
+
+li {
+    background: #ffffff;
+    margin: 12px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border-left: 5px solid #3b82f6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    cursor: grab;
+    transition: 0.2s ease;
+}
+
+li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.actions {
+    margin-top: 10px;
+}
+
+.actions button {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    margin-right: 6px;
+}
+
+.actions button:first-child {
+    background: #10b981;
+}
+
+.actions button:first-child:hover {
+    background: #059669;
+}
+
+.actions button:last-child {
+    background: #ef4444;
+}
+
+.actions button:last-child:hover {
+    background: #dc2626;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 20px;
+    }
+
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input, button {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    li {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 12px;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .search-box input {
+        padding: 10px 34px;
+        font-size: 13px;
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .actions button {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    li {
+        font-size: 13px;
+    }
+}
